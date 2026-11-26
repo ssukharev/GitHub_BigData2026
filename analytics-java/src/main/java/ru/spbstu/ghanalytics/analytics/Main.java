@@ -1,6 +1,7 @@
 package ru.spbstu.ghanalytics.analytics;
 
 import ru.spbstu.ghanalytics.analytics.task1.Task1Main;
+import ru.spbstu.ghanalytics.analytics.task1.Task1RepoCohorts;
 import ru.spbstu.ghanalytics.analytics.task3.Task3Main;
 
 import java.nio.file.Path;
@@ -28,12 +29,13 @@ public final class Main {
         DbConfig db = DbConfig.fromEnvironment();
         switch (task) {
             case "task1" -> Task1Main.run(db, Path.of("results/task1"), FIGURES);
+            case "task1-repos" -> Task1RepoCohorts.run(db, Path.of("results/task1-repos"), FIGURES);
             case "task3" -> Task3Main.run(db, Path.of("results/task3"), FIGURES);
             case "all" -> {
                 Task1Main.run(db, Path.of("results/task1"), FIGURES);
                 Task3Main.run(db, Path.of("results/task3"), FIGURES);
             }
-            default -> throw new IllegalArgumentException("Unknown task '" + task + "', expected task1 or task3");
+            default -> throw new IllegalArgumentException("Unknown task '" + task + "', expected task1, task1-repos or task3");
         }
     }
 }
