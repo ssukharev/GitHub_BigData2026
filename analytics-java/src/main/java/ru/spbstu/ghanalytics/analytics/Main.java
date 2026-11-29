@@ -1,7 +1,7 @@
 package ru.spbstu.ghanalytics.analytics;
 
-import ru.spbstu.ghanalytics.analytics.task1.Task1Main;
 import ru.spbstu.ghanalytics.analytics.task1.Task1GhArchive;
+import ru.spbstu.ghanalytics.analytics.task1.Task1Main;
 import ru.spbstu.ghanalytics.analytics.task3.Task3Main;
 
 import java.nio.file.Path;
@@ -36,8 +36,7 @@ public final class Main {
                 Task1Main.run(db, Path.of("results/task1"), FIGURES);
                 Task3Main.run(db, Path.of("results/task3"), FIGURES);
             }
-            default -> throw new IllegalArgumentException(
-                    "Unknown task '" + task + "', expected task1, task1-gharchive, task3 or all");
+            default -> throw new IllegalArgumentException("Unknown task '" + task + "': see analytics-java/README.md");
         }
     }
 }
