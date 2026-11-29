@@ -282,7 +282,7 @@ def test_new_marts_and_snapshot_loaders(monkeypatch):
     assert "marts.repos_weighted" in executed[1][0]
     assert "marts.repos_by_year" in executed[2][0]
     assert "marts.repo_commits_monthly" in executed[3][0]
-    assert "COALESCE(stats_truncated, FALSE) = FALSE" in executed[3][0]
+    assert "stats_truncated IS FALSE" in executed[3][0]
     assert "is_bot = FALSE" in executed[4][0]
     assert "known_gap = FALSE" in executed[4][0]
     assert len(df_valid) == 1

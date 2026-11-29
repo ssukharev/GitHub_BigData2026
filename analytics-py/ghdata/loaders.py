@@ -1,9 +1,9 @@
-"""Функции выгрузки таблиц схемы core в pandas DataFrame и сохранения разметки."""
+"""Выгрузка таблиц core и витрин marts в pandas DataFrame, сохранение разметки."""
 
 from typing import Optional
 
 import pandas as pd
-from sqlalchemy import Engine, text
+from sqlalchemy import Connection, Engine, text
 
 from ghdata.db import get_engine
 
@@ -246,8 +246,9 @@ def load_gh_activity_monthly(
     """
     return pd.read_sql_query(text(query), eng)
 
-def load_data_snapshots(engine: Optional[Engine] = None) -> pd.DataFrame:
-    """Выгружает метаданные снимков данных из core.data_snapshots."""
+
+def load_data_snapshots(engine: Optional[Engine | Connection] = None) -> pd.DataFrame:
+    """Выгружает метаданные снимков; collection_week — неполная неделя сбора."""
     eng = engine or get_engine()
     query = """
         SELECT
@@ -263,8 +264,8 @@ def load_data_snapshots(engine: Optional[Engine] = None) -> pd.DataFrame:
     return pd.read_sql_query(text(query), eng)
 
 
-def load_repos_weighted(engine: Optional[Engine] = None) -> pd.DataFrame:
-    """Выгружает базовую витрину выборки с весами marts.repos_weighted."""
+def load_repos_weighted(engine: Optional[Engine | Connection] = None) -> pd.DataFrame:
+    """Выгружает точную выборку с приближёнными весами по месяцам создания."""
     eng = engine or get_engine()
     query = """
         SELECT
@@ -280,11 +281,16 @@ def load_repos_weighted(engine: Optional[Engine] = None) -> pd.DataFrame:
     return pd.read_sql_query(text(query), eng)
 
 
-def load_repos_by_year(engine: Optional[Engine] = None) -> pd.DataFrame:
-    """Выгружает витрину когорт по годам создания marts.repos_by_year (задача 1)."""
+def load_repos_by_year(engine: Optional[Engine | Connection] = None) -> pd.DataFrame:
+    """Выгружает когорты по годам создания и признаки HEAD на дату сбора."""
     eng = engine or get_engine()
     query = """
-        SELECT *
+        SELECT
+            year, sample_n, population_n,
+            tests_known_n, tests_known_weight, tests_share,
+            ci_known_n, ci_known_weight, ci_share,
+            docker_known_n, docker_known_weight, docker_share,
+            license_recognized_share, sample_median_stars
         FROM marts.repos_by_year
         ORDER BY year
     """
@@ -292,14 +298,19 @@ def load_repos_by_year(engine: Optional[Engine] = None) -> pd.DataFrame:
 
 
 def load_repo_commits_monthly(
-    engine: Optional[Engine] = None,
+    engine: Optional[Engine | Connection] = None,
     exclude_truncated: bool = False,
 ) -> pd.DataFrame:
-    """Выгружает помесячную активность коммитов выборки marts.repo_commits_monthly."""
+    """Выгружает коммиты по месяцу начала недели; отсутствующие недели не заполняются.
+
+    По умолчанию сохраняет все флаги stats_truncated (включая NULL). При
+    exclude_truncated=True оставляет только явно FALSE: неизвестная полнота не
+    считается полной, а FALSE означает отсутствие признака обрезки, не её гарантию.
+    """
     eng = engine or get_engine()
-    where_clause = "WHERE COALESCE(stats_truncated, FALSE) = FALSE" if exclude_truncated else ""
+    where_clause = "WHERE stats_truncated IS FALSE" if exclude_truncated else ""
     query = f"""
-        SELECT *
+        SELECT repo_id, month, commits, active_weeks, observed_weeks, stats_truncated
         FROM marts.repo_commits_monthly
         {where_clause}
         ORDER BY repo_id, month
@@ -308,11 +319,16 @@ def load_repo_commits_monthly(
 
 
 def load_gh_activity_monthly_valid(
-    engine: Optional[Engine] = None,
+    engine: Optional[Engine | Connection] = None,
     exclude_bots: bool = False,
     exclude_known_gaps: bool = False,
 ) -> pd.DataFrame:
-    """Выгружает валидированную помесячную активность GH Archive marts.gh_activity_monthly_valid."""
+    """Выгружает GH Archive за 2018-01..2025-04 с флагами покрытия.
+
+    По умолчанию включает ботов и месяцы с known_gap; для основных сравнений
+    абсолютных величин следует передать exclude_known_gaps=True. Пропуски не
+    заполняются, actors и repos — отдельные месячные оценки, не суммы часов.
+    """
     eng = engine or get_engine()
     conditions = []
     if exclude_bots:
