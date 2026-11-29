@@ -27,15 +27,24 @@ jobs:
         include:
           - name: collector
             pom: pom.xml
+            cache_dependencies: |
+              pom.xml
+              collector/core/pom.xml
+              collector/github/pom.xml
+              collector/gharchive/pom.xml
+              collector/app/pom.xml
             integration_reports: collector/*/target/failsafe-reports/TEST-*.xml
           - name: World Bank
             pom: collector/worldbank/pom.xml
+            cache_dependencies: collector/worldbank/pom.xml
             integration_reports: collector/worldbank/target/surefire-reports/TEST-*WorldBankLoaderTest.xml
           - name: Innovation Graph
             pom: collector/innovation-graph/pom.xml
+            cache_dependencies: collector/innovation-graph/pom.xml
             integration_reports: collector/innovation-graph/target/surefire-reports/TEST-*InnovationGraphLoaderTest.xml
           - name: analytics
             pom: analytics-java/pom.xml
+            cache_dependencies: analytics-java/pom.xml
             integration_reports: analytics-java/target/surefire-reports/TEST-*SqlQueriesTest.xml
     env:
       COLLECTOR_GITHUB_TOKENS: ""
@@ -48,7 +57,8 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-          cache-dependency-path: "**/pom.xml"
+          # The independent Maven jobs must not race to populate one immutable cache key.
+          cache-dependency-path: ${{ matrix.cache_dependencies }}
       - name: Check Docker
         run: docker info > /dev/null
       - name: Verify Maven project
