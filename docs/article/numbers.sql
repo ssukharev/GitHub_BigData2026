@@ -1,5 +1,6 @@
--- docs/article/numbers.sql: the numbers of section 2 "Данные и источники" (docs/article/data_sources.md).
--- Each query is tagged with the place of the text it feeds: [Табл. 1], [2.2] and so on.
+-- docs/article/numbers.sql: the numbers of the article sections 2 "Данные и источники" (data_sources.md),
+-- 3 "Архитектура и сбор данных" (architecture.md) and 9 "Ограничения данных" (limitations.md).
+-- Each query is tagged with the place of the text it feeds: [Табл. 1], [2.2], [9.1] and so on.
 --
 -- Run on a database migrated to V5 with the public releases restored (README section "Data without
 -- collecting"): data-repos-2026-11-19, data-commits-2026-11-20, data-gharchive-2026-11-17.
@@ -174,10 +175,42 @@ FROM core.collection_runs
 WHERE id IN (4, 5, 10, 12, 19, 28, 29)
 ORDER BY id;
 
--- [2.4] share of [bot] accounts among PushEvent by year (comparable period only for 2025: January-April)
+-- [2.4, 9.1] share of [bot] accounts among PushEvent by year (comparable period only for 2025: January-April)
 SELECT extract(year FROM month)::int AS year,
        round(100.0 * sum(events) FILTER (WHERE is_bot) / sum(events), 1) AS bot_push_pct
 FROM core.gh_activity_monthly
 WHERE event_type = 'PushEvent' AND month < '2025-05-01'
 GROUP BY 1
 ORDER BY 1;
+
+-- [Табл. 3, 9.1] the star threshold on the date of collection: population and median stars by year of creation
+SELECT extract(year FROM month)::int AS year, sum(population) AS population
+FROM core.sample_population
+GROUP BY 1
+ORDER BY 1;
+
+SELECT extract(year FROM r.created_at)::int AS year,
+       percentile_cont(0.5) WITHIN GROUP (ORDER BY r.stars) AS median_stars
+FROM marts.repos_weighted w
+JOIN core.repos r ON r.id = w.repo_id
+GROUP BY 1
+ORDER BY 1;
+
+-- [Табл. 3, 9.1] repositories created in the GH Archive feed, January-April of each year (all accounts)
+SELECT extract(year FROM month)::int AS year, round(sum(events) / 1e6, 2) AS new_repos_jan_apr_mln
+FROM core.gh_activity_monthly
+WHERE event_type = 'CreateEvent:repository' AND extract(month FROM month) <= 4 AND month < '2025-05-01'
+GROUP BY 1
+ORDER BY 1;
+
+-- [Табл. 3, 9.1] issues switched off in the sample: their issue counters must be 0
+SELECT count(*) FILTER (WHERE NOT r.has_issues_enabled) AS issues_off,
+       count(*) FILTER (WHERE NOT r.has_issues_enabled
+                          AND coalesce(r.open_issues, 0) + coalesce(r.closed_issues, 0) > 0) AS issues_off_with_counts
+FROM marts.repos_weighted w
+JOIN core.repos r ON r.id = w.repo_id;
+
+-- [Табл. 3, 9.1] sample repositories with stored file tree entries
+SELECT count(DISTINCT t.repo_id) AS repos_with_tree
+FROM core.repo_tree_entries t
+JOIN marts.repos_weighted w ON w.repo_id = t.repo_id;
