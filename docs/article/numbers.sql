@@ -153,6 +153,27 @@ FROM marts.gh_activity_monthly_valid
 WHERE known_gap
 ORDER BY month;
 
+-- [3.3] events of the loaded GH Archive months, without CreateEvent:repository (a subset of CreateEvent)
+SELECT round(sum(events) / 1e9, 1) AS events_bn
+FROM core.gh_activity_monthly
+WHERE event_type <> 'CreateEvent:repository';
+
+-- [Табл. 2, разд. 3.6, collectors' database] cost of the runs behind the releases. core.collection_runs is
+-- not in the public dumps, so this query needs the database the collectors wrote to.
+SELECT id, source, status,
+       round(extract(epoch FROM finished_at - started_at) / 3600, 2) AS hours,
+       params ->> 'seed'                                     AS seed,
+       params ->> 'limit'                                    AS run_limit,
+       (params ->> 'resume')::boolean                        AS resume,
+       stats ->> 'graphql_requests'                          AS graphql_requests,
+       stats ->> 'rest_requests'                             AS rest_requests,
+       stats ->> 'rate_limit_wait_s'                         AS rate_limit_wait_s,
+       stats ->> 'clickhouse_queries'                        AS clickhouse_queries,
+       round((stats ->> 'rows_read')::numeric / 1e9, 1)      AS rows_read_bn
+FROM core.collection_runs
+WHERE id IN (4, 5, 10, 12, 19, 28, 29)
+ORDER BY id;
+
 -- [2.4] share of [bot] accounts among PushEvent by year (comparable period only for 2025: January-April)
 SELECT extract(year FROM month)::int AS year,
        round(100.0 * sum(events) FILTER (WHERE is_bot) / sum(events), 1) AS bot_push_pct
