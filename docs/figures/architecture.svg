@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="610" viewBox="0 0 1210 610" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4b5563"/>
+    </marker>
+    <style>
+      .title { font-size: 15px; font-weight: 600; fill: #1f2937; text-anchor: middle; }
+      .sub { font-size: 13px; fill: #374151; text-anchor: middle; }
+      .head { font-size: 16px; font-weight: 600; fill: #6b7280; text-anchor: middle; }
+      .src { fill: #f3f4f6; stroke: #9ca3af; stroke-width: 1.2; }
+      .col { fill: #e8f0fe; stroke: #4a74c9; stroke-width: 1.2; }
+      .db { fill: #fff7e6; stroke: #d9a441; stroke-width: 1.2; }
+      .layer { fill: #ffffff; stroke: #d9a441; stroke-width: 1.2; }
+      .ana { fill: #eaf7ee; stroke: #3f9a5c; stroke-width: 1.2; }
+      .edge { stroke: #4b5563; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1210" height="610" fill="#ffffff"/>
+
+  <text class="head" x="135" y="45">Источники</text>
+  <text class="head" x="440" y="45">Сбор</text>
+  <text class="head" x="745" y="45">Хранение</text>
+  <text class="head" x="1055" y="45">Анализ</text>
+
+  <!-- sources -->
+  <rect class="src" x="20" y="70" width="230" height="70" rx="8"/>
+  <text class="title" x="135" y="99">GitHub GraphQL API</text>
+  <text class="sub" x="135" y="120">поиск, метаданные, файлы</text>
+
+  <rect class="src" x="20" y="160" width="230" height="70" rx="8"/>
+  <text class="title" x="135" y="189">GitHub REST API</text>
+  <text class="sub" x="135" y="210">README, коммиты по неделям</text>
+
+  <rect class="src" x="20" y="250" width="230" height="70" rx="8"/>
+  <text class="title" x="135" y="279">GH Archive</text>
+  <text class="sub" x="135" y="300">копия в ClickHouse</text>
+
+  <rect class="src" x="20" y="340" width="230" height="70" rx="8"/>
+  <text class="title" x="135" y="369">GitHub REST API</text>
+  <text class="sub" x="135" y="390">история звёзд</text>
+
+  <rect class="src" x="20" y="430" width="230" height="70" rx="8"/>
+  <text class="title" x="135" y="459">GitHub Innovation Graph</text>
+  <text class="sub" x="135" y="480">экономики × кварталы</text>
+
+  <rect class="src" x="20" y="520" width="230" height="70" rx="8"/>
+  <text class="title" x="135" y="549">Всемирный банк</text>
+  <text class="sub" x="135" y="570">население стран</text>
+
+  <!-- collectors -->
+  <rect class="col" x="320" y="70" width="240" height="250" rx="8"/>
+  <text class="title" x="440" y="108">Сборщик, Java</text>
+  <text class="sub" x="440" y="130">Spring Boot: github, gharchive</text>
+  <text class="sub" x="440" y="180">окна выборки по месяцам</text>
+  <text class="sub" x="440" y="204">лимиты API и повторы</text>
+  <text class="sub" x="440" y="228">чекпоинты и --resume</text>
+  <text class="sub" x="440" y="252">журнал запусков</text>
+
+  <rect class="col" x="320" y="340" width="240" height="70" rx="8"/>
+  <text class="title" x="440" y="369">Сборщик звёзд</text>
+  <text class="sub" x="440" y="390">Python</text>
+
+  <rect class="col" x="320" y="430" width="240" height="160" rx="8"/>
+  <text class="title" x="440" y="490">Загрузчики, Java</text>
+  <text class="sub" x="440" y="514">Innovation Graph</text>
+  <text class="sub" x="440" y="536">World Bank</text>
+
+  <!-- storage -->
+  <rect class="db" x="630" y="70" width="230" height="380" rx="8"/>
+  <text class="title" x="745" y="97">PostgreSQL 16</text>
+  <text class="sub" x="745" y="117">схема: миграции Flyway</text>
+
+  <rect class="layer" x="650" y="130" width="190" height="80" rx="6"/>
+  <text class="title" x="745" y="163">raw</text>
+  <text class="sub" x="745" y="186">ответы GraphQL, JSONB</text>
+
+  <rect class="layer" x="650" y="240" width="190" height="90" rx="6"/>
+  <text class="title" x="745" y="278">core</text>
+  <text class="sub" x="745" y="301">очищенные таблицы</text>
+
+  <rect class="layer" x="650" y="360" width="190" height="70" rx="6"/>
+  <text class="title" x="745" y="389">marts</text>
+  <text class="sub" x="745" y="410">представления под задачи</text>
+
+  <rect class="db" x="630" y="490" width="230" height="100" rx="8"/>
+  <text class="title" x="745" y="523">Релизы GitHub</text>
+  <text class="sub" x="745" y="546">публичные дампы pg_dump</text>
+  <text class="sub" x="745" y="568">без README и raw</text>
+
+  <!-- analysis -->
+  <rect class="ana" x="930" y="250" width="250" height="70" rx="8"/>
+  <text class="title" x="1055" y="279">Аналитика, Java</text>
+  <text class="sub" x="1055" y="300">задачи 1 и 3</text>
+
+  <rect class="ana" x="930" y="360" width="250" height="70" rx="8"/>
+  <text class="title" x="1055" y="389">Аналитика, Python</text>
+  <text class="sub" x="1055" y="410">ghdata, задачи 2, 4 и 5</text>
+
+  <rect class="ana" x="930" y="490" width="250" height="100" rx="8"/>
+  <text class="title" x="1055" y="534">Результаты</text>
+  <text class="sub" x="1055" y="557">CSV, графики, статья</text>
+
+  <!-- edges: sources to collectors -->
+  <path class="edge" d="M250 105 H318"/>
+  <path class="edge" d="M250 195 H318"/>
+  <path class="edge" d="M250 285 H318"/>
+  <path class="edge" d="M250 375 H318"/>
+  <path class="edge" d="M250 465 H318"/>
+  <path class="edge" d="M250 555 H318"/>
+
+  <!-- collectors to storage -->
+  <path class="edge" d="M560 170 H648"/>
+  <path class="edge" d="M560 285 H648"/>
+  <path class="edge" d="M560 375 L648 318"/>
+  <path class="edge" d="M560 500 L648 326"/>
+
+  <!-- layers -->
+  <path class="edge" d="M745 210 V238"/>
+  <path class="edge" d="M745 330 V358"/>
+  <path class="edge" d="M745 450 V488"/>
+
+  <!-- storage to analysis -->
+  <path class="edge" d="M860 285 H928"/>
+  <path class="edge" d="M860 395 H928"/>
+  <path class="edge" d="M1055 430 V488"/>
+  <path class="edge" d="M1180 285 H1196 V540 H1182"/>
+</svg>
