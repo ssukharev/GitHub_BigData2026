@@ -1,14 +1,20 @@
 -- docs/article/numbers.sql: the numbers of the article sections 2 "Данные и источники" (data_sources.md),
 -- 3 "Архитектура и сбор данных" (architecture.md) and 9 "Ограничения данных" (limitations.md).
 -- Each query is tagged with the place of the text it feeds: [Табл. 1], [2.2], [9.1] and so on.
+-- Numbers from external sources, the heuristic reference check and task analyses are documented in
+-- the cited sources and the corresponding scripts/CSV files rather than recalculated here.
 --
 -- Run on a database migrated to V5 with the public releases restored (README section "Data without
--- collecting"): data-repos-2026-11-19, data-commits-2026-11-20, data-gharchive-2026-11-17.
---   psql "$DATABASE_URL" -f docs/article/numbers.sql
+-- collecting"): data-repos-2026-11-19, data-commits-2026-11-20 (including repo-contributor-stats.csv
+-- applied to core.repos as described in the release), data-gharchive-2026-11-17.
+-- Load Innovation Graph and World Bank separately for their row counts; the original run journal and
+-- README text are not in the public releases. See the source versions in data_sources.md.
+--   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/article/numbers.sql
 -- Queries marked [full dump] need core.readmes, which the public dump does not carry (#55); on the
--- public dump they return 0 rows of README text.
+-- public dump the text counts and median cannot reproduce the article.
 
-SET TIME ZONE 'UTC';
+BEGIN READ ONLY;
+SET LOCAL TIME ZONE 'UTC';
 
 -- [Табл. 1, 2.1] when each published release was collected
 SELECT release, source, collected_from, collected_to, collection_week
@@ -31,6 +37,14 @@ SELECT 'core.population', count(*), count(DISTINCT country_code), min(year), max
 FROM core.population;
 
 SELECT count(*) AS topic_rows FROM core.innovation_graph_topics;
+
+-- [Табл. 1, collectors' database] actual local run timestamps and the pinned Innovation Graph ref.
+-- A bibliographic access date is not a run timestamp. The World Bank response metadata lastupdated
+-- is not recorded by the loader; see the separately verified source metadata in data_sources.md.
+SELECT source, started_at, finished_at, status, params ->> 'ref' AS innovation_graph_ref
+FROM core.collection_runs
+WHERE source IN ('innovation_graph', 'worldbank')
+ORDER BY started_at;
 
 -- [2.2] the sample: size, years of creation, strata
 SELECT count(*)                                AS sample_n,
@@ -119,7 +133,7 @@ SELECT count(*) FILTER (WHERE weeks > 0)                                    AS w
        sum(weeks)                                                           AS week_rows
 FROM s;
 
--- [2.4] history before the week of creation in the sample (imported repositories)
+-- [2.4] history before the week of creation in the sample (possibly inherited/imported history)
 SELECT count(DISTINCT c.repo_id) AS repos,
        count(*)                  AS weeks,
        sum(c.commits)            AS commits,
@@ -175,13 +189,26 @@ FROM core.collection_runs
 WHERE id IN (4, 5, 10, 12, 19, 28, 29)
 ORDER BY id;
 
--- [2.4, 9.1] share of [bot] accounts among PushEvent by year (comparable period only for 2025: January-April)
+-- [2.4, 9.1] pooled share of [bot] among PushEvent: ratio of event sums by year, not an average
+-- of monthly shares. Includes observed counts in flagged months (2025: January-April only).
 SELECT extract(year FROM month)::int AS year,
-       round(100.0 * sum(events) FILTER (WHERE is_bot) / sum(events), 1) AS bot_push_pct
+       round(100.0 * sum(events) FILTER (WHERE is_bot) / sum(events), 1) AS pooled_bot_push_pct
 FROM core.gh_activity_monthly
 WHERE event_type = 'PushEvent' AND month < '2025-05-01'
 GROUP BY 1
 ORDER BY 1;
+
+-- [2.4, 9.1] task 1 instead averages the monthly shares (2025: January-April).
+SELECT round(avg(bot_push_pct), 1) AS mean_monthly_bot_push_pct
+FROM (
+    SELECT month, 100.0 * sum(events) FILTER (WHERE is_bot) / NULLIF(sum(events), 0) AS bot_push_pct
+    FROM marts.gh_activity_monthly_valid
+    WHERE event_type = 'PushEvent'
+      AND month >= '2025-01-01' AND month < '2025-05-01'
+      AND NOT known_gap
+    GROUP BY month
+    HAVING count(DISTINCT is_bot) = 2
+) m;
 
 -- [Табл. 3, 9.1] the star threshold on the date of collection: population and median stars by year of creation
 SELECT extract(year FROM month)::int AS year, sum(population) AS population
@@ -214,3 +241,8 @@ JOIN core.repos r ON r.id = w.repo_id;
 SELECT count(DISTINCT t.repo_id) AS repos_with_tree
 FROM core.repo_tree_entries t
 JOIN marts.repos_weighted w ON w.repo_id = t.repo_id;
+
+-- The task 1 cohort coverage/leading-zero sensitivity is reproduced by
+-- analytics-java/src/main/resources/sql/task1/repo_first_26_weeks.sql and its output CSV.
+
+COMMIT;
