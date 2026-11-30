@@ -1,8 +1,10 @@
 -- Compare repositories at an identical age: the first 26 full UTC Sunday-start weeks
 -- AFTER the creation week. Imported history, creation week, non-Sunday rows, and the
 -- partial collection week do not enter the window. Missing weeks are not zero weeks.
--- The primary statistics exclude truncated and unknown contributor statistics. The
--- sensitivity statistics include flagged truncated series, but not unknown series.
+-- The primary statistics exclude truncated and unknown contributor statistics.
+-- One sensitivity includes flagged truncated series, but not unknown series. Another
+-- treats only weeks before the first observed Sunday as zero, for non-truncated series
+-- with actual observations before the cutoff. No internal or trailing gaps are imputed.
 WITH cutoff AS (
     SELECT max(collection_week) AS collection_week
     FROM core.data_snapshots WHERE source = 'github-commits'
@@ -15,7 +17,7 @@ WITH cutoff AS (
     JOIN core.repos r ON r.id = w.repo_id
     CROSS JOIN cutoff
 ), coverage AS (
-    SELECT s.repo_id, s.year, s.stats_truncated, s.collection_week,
+    SELECT s.repo_id, s.year, s.stats_truncated, s.collection_week, s.first_week,
            coalesce(s.first_week + 182 <= s.collection_week, false) AS eligible,
            count(c.week) AS observed_weeks,
            sum(c.commits) AS commits,
@@ -27,8 +29,23 @@ WITH cutoff AS (
         AND extract(dow FROM c.week) = 0
     GROUP BY s.repo_id, s.year, s.stats_truncated, s.collection_week, s.first_week
 ), classified AS (
-    SELECT *, eligible AND observed_weeks = 26 AS complete
-    FROM coverage
+    -- Since (repo_id, week) is unique and the observed rows are Sundays, matching
+    -- the number of Sundays on/after the earliest observation rules out holes.
+    -- The interval may consist entirely of leading weeks if the first observation
+    -- comes after it but strictly before the partial collection week.
+    SELECT c.*, eligible AND observed_weeks = 26 AS complete,
+           eligible AND h.first_observed_week IS NOT NULL
+               AND observed_weeks = 26 - least(26, greatest(0, (h.first_observed_week - c.first_week) / 7))
+               AS complete_with_leading_zero
+    FROM coverage c
+    LEFT JOIN LATERAL (
+        SELECT w.week AS first_observed_week
+        FROM core.repo_commits_weekly w
+        WHERE w.repo_id = c.repo_id AND w.week < c.collection_week
+            AND extract(dow FROM w.week) = 0
+        ORDER BY w.week
+        LIMIT 1
+    ) h ON true
 )
 SELECT year, collection_week::text AS cutoff_week, 26 AS age_weeks,
        count(*) AS sample_n,
@@ -48,7 +65,12 @@ SELECT year, collection_week::text AS cutoff_week, 26 AS age_weeks,
        percentile_cont(0.5) WITHIN GROUP (ORDER BY commits)
            FILTER (WHERE complete AND stats_truncated IS NOT NULL) AS median_commits_including_truncated,
        percentile_cont(0.5) WITHIN GROUP (ORDER BY active_weeks)
-           FILTER (WHERE complete AND stats_truncated IS NOT NULL) AS median_active_weeks_including_truncated
+           FILTER (WHERE complete AND stats_truncated IS NOT NULL) AS median_active_weeks_including_truncated,
+       count(*) FILTER (WHERE complete_with_leading_zero AND stats_truncated IS FALSE) AS leading_zero_n,
+       percentile_cont(0.5) WITHIN GROUP (ORDER BY coalesce(commits, 0))
+           FILTER (WHERE complete_with_leading_zero AND stats_truncated IS FALSE) AS median_commits_leading_zero,
+       percentile_cont(0.5) WITHIN GROUP (ORDER BY active_weeks)
+           FILTER (WHERE complete_with_leading_zero AND stats_truncated IS FALSE) AS median_active_weeks_leading_zero
 FROM classified
 GROUP BY year, collection_week
 ORDER BY year;
