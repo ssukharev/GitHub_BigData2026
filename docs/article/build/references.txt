@@ -1,0 +1,83 @@
+# One list of references for the whole article, LNCS style (Springer).
+# Each entry: the line "match:" with tokens separated by "|", then the text of the entry.
+# assemble.py finds the entry for a numbered reference of a section by any token in its text
+# (DOI, URL, arXiv id), so a new source needs an entry here before it can be cited.
+# The order here does not matter: the article numbers the references by their first citation.
+
+match: docs.github.com/en/graphql/reference/search
+GitHub GraphQL API: Search, https://docs.github.com/en/graphql/reference/search, дата обращения: 29.11.2026
+
+match: docs.github.com/en/rest/metrics/statistics
+GitHub REST API: REST API endpoints for repository statistics, https://docs.github.com/en/rest/metrics/statistics, дата обращения: 29.11.2026
+
+match: searching-for-repositories
+GitHub Docs: Searching for repositories, https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories, дата обращения: 29.11.2026
+
+match: www.gharchive.org
+GH Archive, https://www.gharchive.org/, дата обращения: 29.11.2026
+
+match: clickhouse.com/docs/getting-started/example-datasets/github-events
+ClickHouse: GitHub events dataset, https://clickhouse.com/docs/getting-started/example-datasets/github-events, https://github.com/ClickHouse/github-explorer, дата обращения: 29.11.2026
+
+match: innovationgraph.github.com | github.com/github/innovationgraph
+GitHub Innovation Graph, https://innovationgraph.github.com/, https://github.com/github/innovationgraph, дата обращения: 16.11.2026
+
+match: SP.POP.TOTL
+World Bank: Population, total (SP.POP.TOTL), https://data.worldbank.org/indicator/SP.POP.TOTL, дата обращения: 16.11.2026
+
+match: data-repos-2026-11-19
+Снимок репозиториев выборки от 19.11.2026, релиз data-repos-2026-11-19, https://github.com/ssukharev/GitHub_BigData2026/releases/tag/data-repos-2026-11-19
+
+match: data-commits-2026-11-20
+Снимок недельной статистики коммитов от 20.11.2026, релиз data-commits-2026-11-20, https://github.com/ssukharev/GitHub_BigData2026/releases/tag/data-commits-2026-11-20
+
+match: data-gharchive-2026-11-17
+Снимок агрегатов GH Archive от 17.11.2026, релиз data-gharchive-2026-11-17, файл gharchive-2026-11-17.dump, SHA-256 58c9b12434b019f3be7452f55326675c887066638b6b033f0c83b41e56157fdf, https://github.com/ssukharev/GitHub_BigData2026/releases/tag/data-gharchive-2026-11-17
+
+match: 10.1145/2597073.2597074
+Kalliamvakou, E., Gousios, G., Blincoe, K., Singer, L., German, D.M., Damian, D.: The promises and perils of mining GitHub. In: Proceedings of the 11th Working Conference on Mining Software Repositories (MSR 2014), pp. 92–101. ACM (2014). https://doi.org/10.1145/2597073.2597074
+
+match: 10.1016/j.jss.2018.09.016
+Borges, H., Valente, M.T.: What's in a GitHub star? Understanding repository starring practices in a social coding platform. Journal of Systems and Software 146, 112–129 (2018). https://doi.org/10.1016/j.jss.2018.09.016
+
+match: 10.1109/MSR52588.2021.00074
+Dabic, O., Aghajani, E., Bavota, G.: Sampling projects in GitHub for MSR studies. In: 2021 IEEE/ACM 18th International Conference on Mining Software Repositories (MSR), pp. 560–564. IEEE (2021). https://doi.org/10.1109/MSR52588.2021.00074
+
+match: quality-2026-11.md
+Отчёт о качестве данных за ноябрь 2026, https://github.com/ssukharev/GitHub_BigData2026/blob/main/docs/data/quality-2026-11.md
+
+match: heuristics-notes.md
+Проверка эвристик по полному дереву файлов, https://github.com/ssukharev/GitHub_BigData2026/blob/main/docs/data/heuristics-notes.md, https://github.com/ssukharev/GitHub_BigData2026/blob/main/docs/data/heuristics-check-2026-11.csv
+
+match: gharchive-limits.md
+Ограничения и матрица валидности GH Archive, https://github.com/ssukharev/GitHub_BigData2026/blob/main/docs/gharchive-limits.md
+
+match: acceptable-use-policies
+GitHub Acceptable Use Policies, section 7 "Information Usage Restrictions", https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies, дата обращения: 29.11.2026
+
+match: collectors/README.md | starring#get-repository-star-history
+Сборщик истории звёзд: метки дней и ограничения времени, https://github.com/ssukharev/GitHub_BigData2026/blob/main/analytics-py/collectors/README.md; GitHub REST API: Get repository star history, https://docs.github.com/en/rest/activity/starring#get-repository-star-history, дата обращения: 29.11.2026
+
+match: octoverse-a-new-developer-joins-github-every-second
+GitHub: Octoverse: A new developer joins GitHub every second as AI leads TypeScript to #1. The GitHub Blog (28.10.2025), https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/, дата обращения: 29.11.2026
+
+match: 10.1109/MSR.2013.6624034
+Gousios, G.: The GHTorrent dataset and tool suite. In: 2013 10th Working Conference on Mining Software Repositories (MSR), pp. 233–236. IEEE (2013). https://doi.org/10.1109/MSR.2013.6624034
+
+match: 2302.06590
+Peng, S., Kalliamvakou, E., Cihon, P., Demirer, M.: The impact of AI on developer productivity: evidence from GitHub Copilot. arXiv:2302.06590 (2023). https://arxiv.org/abs/2302.06590
+
+match: 2025-08-08-upcoming-changes-to-github-events-api-payloads
+GitHub Changelog: Upcoming changes to GitHub Events API payloads (08.08.2025), https://github.blog/changelog/2025-08-08-upcoming-changes-to-github-events-api-payloads/, дата обращения: 16.11.2026
+
+match: Segmented regression analysis
+Wagner, A.K., Soumerai, S.B., Zhang, F., Ross-Degnan, D.: Segmented regression analysis of interrupted time series studies in medication use research. Journal of Clinical Pharmacy and Therapeutics 27(4), 299–309 (2002)
+
+match: Newey W. K.
+Newey, W.K., West, K.D.: A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. Econometrica 55(3), 703–708 (1987)
+
+match: Durbin J.
+Durbin, J., Watson, G.S.: Testing for serial correlation in least squares regression. I. Biometrika 37(3/4), 409–428 (1950)
+
+match: pullrequestreview-5937892076
+Рушкевич, С.: Ревью PR #23 от 17.11.2026: проверки на фиксированных топиках и парах «страна × топик», https://github.com/ssukharev/GitHub_BigData2026/pull/23#pullrequestreview-5937892076, дата обращения: 22.11.2026
