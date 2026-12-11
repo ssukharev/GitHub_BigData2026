@@ -162,7 +162,7 @@ def test_bom_csv_matches_case_insensitive_names_with_provenance(tmp_path):
     result = prepare_manual_labels(path, repos)
     assert result.repo_id.tolist() == [42]
     assert result.source.tolist() == ["manual"]
-    assert result.labeled_by.tolist() == ["statf0rd:human-reviewed-llm"]
+    assert result.labeled_by.tolist() == ["statf0rd:manual"]
 
 
 @pytest.mark.parametrize("updates", [
