@@ -81,3 +81,12 @@ Durbin, J., Watson, G.S.: Testing for serial correlation in least squares regres
 
 match: pullrequestreview-5937892076
 Рушкевич, С.: Ревью PR #23 от 17.11.2026: проверки на фиксированных топиках и парах «страна × топик», https://github.com/ssukharev/GitHub_BigData2026/pull/23#pullrequestreview-5937892076, дата обращения: 22.11.2026
+
+match: task5-labeling-guide.md
+Руководство разметки задачи 5 и код задачи 5, https://github.com/ssukharev/GitHub_BigData2026/blob/main/docs/data/task5-labeling-guide.md, https://github.com/ssukharev/GitHub_BigData2026/tree/main/analytics-py, дата обращения: 11.12.2026
+
+match: 1201.0490
+Pedregosa, F., Varoquaux, G., Gramfort, A., et al.: Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research 12, 2825–2830 (2011). arXiv:1201.0490
+
+match: 10.1023/A:1010933404324
+Breiman, L.: Random Forests. Machine Learning 45(1), 5–32 (2001). https://doi.org/10.1023/A:1010933404324

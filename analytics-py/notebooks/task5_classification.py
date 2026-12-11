@@ -259,7 +259,7 @@ def run_task5_pipeline(
             labels_csv.read_bytes()
         ).hexdigest()
         evaluation["manifest"]["provenance"] = (
-            "LLM-proposed labels reviewed by Stanislav Rushkevich"
+            "Manually labeled by Stanislav Rushkevich"
         )
     print(evaluation["metrics_df"].to_string(index=False))
     print(evaluation["test_metrics_df"].to_string(index=False))
