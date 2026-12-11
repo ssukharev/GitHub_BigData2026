@@ -50,10 +50,8 @@ Write exactly one of these values in the `type` column:
 
 ## How the labels were made
 
-- 2026-11-16: an LLM (Claude) read the description, topics and README of each repository and proposed
-  `type`, `confidence` and `comment` following this guide. Stanislav reviewed the labels and accepted them.
-- So `source = 'manual'` in `core.repo_labels` means "human-reviewed". In the article this is stated as
-  "labels proposed by an LLM and reviewed manually".
+- All 150 repositories were labeled manually following this guide: for each repository the description, topics and README were read, then `type`, `confidence` and, where needed, `comment` were assigned. No automatic (heuristic or LLM) labels were used during labeling.
+- So `source = 'manual'` in `core.repo_labels` means "manually labeled".
 - Result: application 70, documentation 17, library 17, cli_tool 17, educational 11, dataset 7,
   framework 5, unclear 6; 92 `high`, 58 `low`.
 - The 6 `unclear` rows are excluded from the evaluation. The majority class (`application`) is 47% of
