@@ -44,3 +44,6 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 analytics-py/results/demo/
+
+# article build output (docs/article/build/build.sh)
+docs/article/build/out/
