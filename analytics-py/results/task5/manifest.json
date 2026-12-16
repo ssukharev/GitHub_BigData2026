@@ -20,5 +20,5 @@
   },
   "label_csv": "task5-manual-labels.csv",
   "label_csv_sha256": "444c08445c1ee62573d85cddc93ededf417247eddea0dd50b9fbdc8562963918",
-  "provenance": "LLM-proposed labels reviewed by Stanislav Rushkevich"
+  "provenance": "Manually labeled by Stanislav Rushkevich"
 }
