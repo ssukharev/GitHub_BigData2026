@@ -21,7 +21,6 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-
 REPO_ROOT = Path(__file__).resolve().parents[2]
 INPUT = REPO_ROOT / "analytics-py" / "results" / "task4_star_weeks.csv"
 OUTPUT = REPO_ROOT / "analytics-py" / "results" / "task4"
