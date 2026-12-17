@@ -261,6 +261,7 @@ def stl_monthly(rate):
         {
             "observed_per_day": rate,
             "interpolated": rate.isna(),
+            "interpolated_value": np.exp(y),
             "trend_per_day": np.exp(res.trend),
             "seasonal_index": np.exp(res.seasonal - shift),
             "resid_log": res.resid,
@@ -351,7 +352,7 @@ def plot_stl(stl_table, title, path):
     if len(miss):
         axes[0].scatter(
             miss.index,
-            t.loc[miss.index, "trend_per_day"],
+            t.loc[miss.index, "interpolated_value"],
             color="red",
             s=18,
             zorder=3,
