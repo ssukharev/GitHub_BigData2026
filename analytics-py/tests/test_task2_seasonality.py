@@ -1,4 +1,6 @@
-"""Тесты расчётов задачи 2. Без базы и сети; пропускаются, если нет pandas/statsmodels/matplotlib."""
+"""Тесты расчётов задачи 2.
+Без базы и сети; пропускаются, если нет pandas/statsmodels/matplotlib.
+"""
 import sys
 from pathlib import Path
 
@@ -15,15 +17,25 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "task2"))
 import seasonality as sz  # noqa: E402
 
 MONTH = np.array([0.92, 0.97, 1.03, 1.02, 1.03, 1.00, 0.95, 0.93, 1.04, 1.07, 1.06, 0.88])
-MONTH_TRUE = MONTH / np.exp(np.log(MONTH).mean())      # индекс сезонности: среднее геометрическое = 1
+MONTH_TRUE = MONTH / np.exp(np.log(MONTH).mean())
+# индекс сезонности: среднее геометрическое = 1
 
 
 def true_hour(h):
     return 1 + 0.6 * np.sin(2 * np.pi * (h - 9) / 24)   # пик в 15:00 UTC, минимум в 03:00
 
 
-def make_hourly(start="2019-01-01", end="2021-12-31 23:00", growth=1.2, noise=0.02, drop=0, seed=0):
-    """Часовой ряд с известными суточной, недельной и годовой сезонностью и ростом; drop часов = NaN."""
+def make_hourly(
+        start="2019-01-01",
+        end="2021-12-31 23:00",
+        growth=1.2,
+        noise=0.02,
+        drop=0,
+        seed=0,
+    ):
+    """Часовой ряд с известной сезонностью и ростом.
+    Параметр drop задает число часов, замененных на NaN.
+    """
     idx = pd.date_range(start, end, freq="h")
     rng = np.random.default_rng(seed)
     n = len(idx)
@@ -63,7 +75,9 @@ def test_weekday_profile_recovers_weekend_effect():
 def test_missing_hours_are_not_zeros():
     s = make_hourly(drop=50)
     assert s.isna().sum() == 50
-    assert sz.hour_of_day_profile(s)["all"].min() > 0.3      # нули в пропусках дали бы провалы профиля
+    # нули в пропусках дали бы провалы профиля
+    assert sz.hour_of_day_profile(s)["all"].min() > 0.3
+
 
 
 def test_quality_summary_counts_gaps():
@@ -89,7 +103,10 @@ def test_stl_monthly_recovers_month_effect():
     table, strengths = sz.stl_monthly(rate)
     est = table["seasonal_index"].groupby(table.index.month).mean()
     assert np.abs(est.values - MONTH_TRUE).max() < 0.01
-    assert strengths["seasonal_strength_monthly"] > 0.9 and strengths["trend_strength_monthly"] > 0.9
+    assert (
+        strengths["seasonal_strength_monthly"] > 0.9
+        and strengths["trend_strength_monthly"] > 0.9
+    )
     assert not table["interpolated"].any()
 
 
