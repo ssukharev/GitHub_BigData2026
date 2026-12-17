@@ -47,3 +47,6 @@ analytics-py/results/demo/
 
 # article build output (docs/article/build/build.sh)
 docs/article/build/out/
+
+# Local intermediate export for task 4
+analytics-py/results/task4_star_weeks.csv
