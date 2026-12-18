@@ -1,4 +1,4 @@
-"""Import the project's LLM-proposed, human-reviewed labels without partial writes."""
+"""Import the project's manually labeled repository labels without partial writes."""
 
 import argparse
 from pathlib import Path
@@ -10,7 +10,7 @@ from sqlalchemy import Engine, text
 from ghdata.classification import ALL_LABEL_VALUES
 from ghdata.db import get_engine
 
-REVIEWER = "statf0rd:human-reviewed-llm"
+REVIEWER = "statf0rd:manual"
 
 
 def prepare_manual_labels(csv_path: Path, repos: pd.DataFrame) -> pd.DataFrame:

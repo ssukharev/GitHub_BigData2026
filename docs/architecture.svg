@@ -9,7 +9,7 @@
 <text x="263.0" y="78.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">население</text>
 <rect x="346" y="40" width="140" height="56" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
 <text x="416.0" y="59.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#2C2C2A" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">GH Archive</text>
-<text x="416.0" y="78.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">через BigQuery</text>
+<text x="416.0" y="78.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">через ClickHouse</text>
 <rect x="499" y="40" width="140" height="56" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
 <text x="569.0" y="59.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#2C2C2A" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">GitHub API</text>
 <text x="569.0" y="78.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">GraphQL + REST</text>
@@ -19,7 +19,7 @@
 <line x1="540" y1="96" x2="458" y2="146" stroke="#73726c" stroke-width="1.2" marker-end="url(#a)"/>
 <line x1="600" y1="96" x2="600" y2="186" stroke="#73726c" stroke-width="1.2" marker-end="url(#a)"/>
 <rect x="40" y="150" width="430" height="116" rx="12" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="60" y="172" dominant-baseline="central" font-size="14" font-weight="600" fill="#2C2C2A" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">Сборщик (Java, Spring Boot)</text>
+<text x="60" y="172" dominant-baseline="central" font-size="14" font-weight="600" fill="#2C2C2A" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">Сборщики (Java)</text>
 <rect x="60" y="190" width="190" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
 <text x="155.0" y="209.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#3C3489" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">Innov. Graph, WB</text>
 <text x="155.0" y="228.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#534AB7" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">Сергей</text>
